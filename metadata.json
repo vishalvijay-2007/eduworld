@@ -1,0 +1,6 @@
+{
+  "name": "Eduworld",
+  "description": "Online interactive learning platform with virtual compiler simulator, student forums, certification exams, AI mentoring, and an Automatic AI Lesson PDF Generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
