@@ -9,7 +9,6 @@ export default defineConfig(() => {
   const hmrPort = process.env.HMR_PORT ? Number(process.env.HMR_PORT) : 24679;
 
   return {
-    base: '/Eduworld/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

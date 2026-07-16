@@ -85,11 +85,11 @@ Get Eduworld running on your local machine or inside VS Code in seconds.
    ```
 
 5. **Access the Application**:
-   * The public deployment is available at:
+   * The terminal will display the localhost link:
      ```
-     https://vishalvijay-2007.github.io/Eduworld/
+     Server running on http://localhost:3000
      ```
-   * Open the public URL in your web browser to use the hosted experience.
+   * Open [http://localhost:3000](http://localhost:3000) in your web browser. All pages and APIs will load successfully.
 
 ---
 
