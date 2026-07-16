@@ -75,7 +75,7 @@ Get Eduworld running on your local machine or inside VS Code in seconds.
    * Open `.env` and configure your credentials:
      ```env
      GEMINI_API_KEY="your_actual_gemini_api_key"
-     APP_URL="http://localhost:3000"
+     APP_URL="https://vishalvijay-2007.github.io/Eduworld/"
      ```
      *(Note: If `GEMINI_API_KEY` is omitted, the platform will automatically run in high-fidelity **Simulation Mode** so you can test all features without needing an active key!)*
 
@@ -85,11 +85,11 @@ Get Eduworld running on your local machine or inside VS Code in seconds.
    ```
 
 5. **Access the Application**:
-   * The terminal will display the localhost link:
+   * The public deployment is available at:
      ```
-     Server running on http://localhost:3000
+     https://vishalvijay-2007.github.io/Eduworld/
      ```
-   * Open [http://localhost:3000](http://localhost:3000) in your web browser. All pages and APIs will load successfully.
+   * Open the public URL in your web browser to use the hosted experience.
 
 ---
 
