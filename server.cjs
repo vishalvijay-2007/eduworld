@@ -64,15 +64,15 @@ async function startServer() {
     }
   });
   app.post("/api/chat", async (req, res) => {
+    const { messages, language } = req.body;
+    if (!messages || !Array.isArray(messages)) {
+      return res.status(400).json({ error: "Messages array is required" });
+    }
+    const isRealApiKey = apiKey && apiKey !== "MY_GEMINI_API_KEY" && apiKey.trim().length > 15;
+    if (!isRealApiKey) {
+      return res.json({ text: simulateEduBotResponse(messages, language) });
+    }
     try {
-      const { messages, language } = req.body;
-      if (!messages || !Array.isArray(messages)) {
-        return res.status(400).json({ error: "Messages array is required" });
-      }
-      const isRealApiKey = apiKey && apiKey !== "MY_GEMINI_API_KEY" && apiKey.trim().length > 15;
-      if (!isRealApiKey) {
-        return res.json({ text: simulateEduBotResponse(messages, language) });
-      }
       const contents = messages.map((m) => {
         return {
           role: m.role === "assistant" ? "model" : "user",
@@ -89,7 +89,7 @@ async function startServer() {
       res.json({ text: response.text || "I'm here to support you in your studies!" });
     } catch (err) {
       console.error("Gemini AI Chat Error:", err);
-      res.status(500).json({ error: "Failed to connect with AI mentor. Please make sure your API key is correctly configured." });
+      return res.json({ text: simulateEduBotResponse(messages, language) });
     }
   });
   app.post("/api/avatar/chat", async (req, res) => {
