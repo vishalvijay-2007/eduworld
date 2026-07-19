@@ -1,9 +1,10 @@
 const CACHE_NAME = "eduworld-cache-v1";
+const BASE_PATH = self.location.pathname.includes('/Eduworld/') ? '/Eduworld/' : '/';
 const ASSETS_TO_CACHE = [
-  "/",
-  "/index.html",
-  "/icon.svg",
-  "/manifest.json"
+  BASE_PATH,
+  `${BASE_PATH}index.html`,
+  `${BASE_PATH}icon.svg`,
+  `${BASE_PATH}manifest.json`
 ];
 
 // Install Event
