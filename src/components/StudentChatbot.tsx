@@ -84,11 +84,16 @@ export default function StudentChatbot({ inlineMode = false }: StudentChatbotPro
         })
       });
       const data = await res.json();
+      const assistantText = data.text || data.error || "I was unable to retrieve a response. Please check your system endpoints.";
+
+      if (!res.ok && !data.text) {
+        console.warn("StudentChatbot: chat API returned an error", data);
+      }
 
       const assistantMsg: Message = {
         id: `msg-${Date.now() + 1}`,
         role: "assistant",
-        content: data.text || "I was unable to retrieve a response. Please check your system endpoints.",
+        content: assistantText,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setMessages((prev) => [...prev, assistantMsg]);

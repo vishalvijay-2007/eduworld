@@ -50,18 +50,18 @@ async function startServer() {
 
   // API Route - Chat for mentor support
   app.post("/api/chat", async (req, res) => {
+    const { messages, language } = req.body;
+    if (!messages || !Array.isArray(messages)) {
+      return res.status(400).json({ error: "Messages array is required" });
+    }
+
+    // Check if SMTP or Gemini environment variables are configured
+    const isRealApiKey = apiKey && apiKey !== "MY_GEMINI_API_KEY" && apiKey.trim().length > 15;
+    if (!isRealApiKey) {
+      return res.json({ text: simulateEduBotResponse(messages, language) });
+    }
+
     try {
-      const { messages, language } = req.body;
-      if (!messages || !Array.isArray(messages)) {
-        return res.status(400).json({ error: "Messages array is required" });
-      }
-
-      // Check if SMTP or Gemini environment variables are configured
-      const isRealApiKey = apiKey && apiKey !== "MY_GEMINI_API_KEY" && apiKey.trim().length > 15;
-      if (!isRealApiKey) {
-        return res.json({ text: simulateEduBotResponse(messages, language) });
-      }
-
       // Translate messages to Gemini content format
       const contents = messages.map(m => {
         return {
@@ -84,7 +84,8 @@ async function startServer() {
       res.json({ text: response.text || "I'm here to support you in your studies!" });
     } catch (err: any) {
       console.error("Gemini AI Chat Error:", err);
-      res.status(500).json({ error: "Failed to connect with AI mentor. Please make sure your API key is correctly configured." });
+      // Fall back to the offline simulator so the chat still works when API access is unavailable.
+      return res.json({ text: simulateEduBotResponse(messages, language) });
     }
   });
 
