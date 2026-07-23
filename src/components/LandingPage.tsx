@@ -34,12 +34,14 @@ interface Language {
   flag: string;
 }
 
+type ThemeMode = "dark" | "light";
+
 interface LandingPageProps {
   onLoginSubmit: (email: string, password: string) => void;
   onRegisterSubmit: (name: string, email: string, password: string) => void;
   t: (key: string) => string;
-  theme: string;
-  setTheme: (theme: string) => void;
+  theme: ThemeMode;
+  setTheme: React.Dispatch<React.SetStateAction<ThemeMode>>;
   currentLanguage: string;
   setCurrentLanguage: (lang: string) => void;
   SUPPORTED_LANGUAGES: Language[];

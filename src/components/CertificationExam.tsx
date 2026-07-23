@@ -385,7 +385,7 @@ export default function CertificationExam({ onUpdateScore, userProfile, onChange
     let interval: NodeJS.Timeout | null = null;
     if (resendCountdown > 0) {
       interval = setInterval(() => {
-        setResendCountdown(prev => prev - 1);
+        setResendCountdown((prev: number) => prev - 1);
       }, 1000);
     }
     return () => {
@@ -496,7 +496,7 @@ export default function CertificationExam({ onUpdateScore, userProfile, onChange
   useEffect(() => {
     if (examInProgress && timeLeft > 0) {
       timerRef.current = setInterval(() => {
-        setTimeLeft(prev => {
+        setTimeLeft((prev: number) => {
           if (prev <= 1) {
             clearInterval(timerRef.current!);
             // Trigger automatic submission on time out
@@ -678,7 +678,7 @@ export default function CertificationExam({ onUpdateScore, userProfile, onChange
     }
 
     let finalScore = 0;
-    activeQuestions.forEach(q => {
+    activeQuestions.forEach((q: ExamQuestion) => {
       if (answers[q.id] === q.correctAnswer) {
         finalScore++;
       }
@@ -725,7 +725,7 @@ export default function CertificationExam({ onUpdateScore, userProfile, onChange
     return `${mins}:${remaining.toString().padStart(2, "0")}`;
   };
 
-  const isCompletedAll = activeQuestions.every(q => answers[q.id] !== undefined);
+  const isCompletedAll = activeQuestions.every((q: ExamQuestion) => answers[q.id] !== undefined);
 
   // Selector grid rendering helper
   return (

@@ -1,6 +1,7 @@
 export interface Course {
   id: string;
   title: string;
+  tagline?: string;
   category: string;
   description: string;
   duration: string;
@@ -9,6 +10,7 @@ export interface Course {
   image: string;
   lessons: Lesson[];
   quiz: QuizQuestion[];
+  syllabus?: SyllabusItem[];
 }
 
 export interface Lesson {
@@ -17,12 +19,19 @@ export interface Lesson {
   videoUrl?: string;
   description: string;
   content: string;
+  text?: string;
 }
 
 export interface QuizQuestion {
   question: string;
   options: string[];
   correctAnswer: string;
+  explanation?: string;
+}
+
+export interface SyllabusItem {
+  title: string;
+  description?: string;
 }
 
 export interface Message {
