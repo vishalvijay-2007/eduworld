@@ -3,6 +3,7 @@
   "short_name": "Eduworld",
   "description": "Interactive AI-powered courses, real-time code compilers, dynamic syllabus generation, and professional qualification exams.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#0b0f19",

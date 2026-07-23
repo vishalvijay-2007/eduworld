@@ -23,13 +23,7 @@ export default defineConfig(() => {
         : false,
       // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
-      proxy: {
-        '/api': {
-          target: 'http://localhost:3000',
-          changeOrigin: true,
-          secure: false,
-        }
-      }
+      // No local API proxy is configured because backend is served via Vercel serverless functions.
     },
   };
 });

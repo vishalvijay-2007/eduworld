@@ -32,7 +32,7 @@ async function listenWithFallback(app: any, initialPort: number, host: string) {
 
 async function startServer() {
   const app = express();
-  const HOST = process.env.HOST || "0.0.0.0";
+  const HOST = process.env.HOST || "127.0.0.1";
   const PORT = Number(process.env.PORT || 3000);
 
   app.use(express.json());
@@ -1570,7 +1570,7 @@ Configure package commands to compile source files to clean, bundled production-
     // Python related questions
     if (prompt.includes("python") || prompt.includes("list") || prompt.includes("loop") || prompt.includes("function") || prompt.includes("py")) {
       if (isTamil) {
-        return "பైதான் (Python) ஒரு சிறந்த எளிய நிரலாக்க மொழியாகும்!\n\nமுக்கிய அம்சங்கள்:\n- **எளிதான வாசிப்புத் திறன்**: மனித மொழி போல எளிமையாக இருக்கும்.\n- **வட்டங்கள் (Loops)**: `for` மற்றும் `while` வட்டங்கள் குறியீடுகளை மீண்டும் இயக்க உதவுகின்றன.\n- **பட்டியல்கள் (Lists)**: `my_list = [1, 2, 3]` தரவுகளை சேமிக்க உதவுகிறது.\n\nமேலும் ஏதேனும் குறிப்பிட்ட குறியீடு உதவி வேண்டுமா? நீங்கள் கம்பைலரை பயன்படுத்தி அதை சோதிக்கலாம்!";
+        return "பைதான் (Python) ஒரு சிறந்த எளிய நிரலாக்க மொழியாகும்!\n\nமுக்கிய அம்சங்கள்:\n- **எளிதான வாசிப்புத் திறன்**: மனித மொழி போல எளிமையாக இருக்கும்.\n- **வட்டங்கள் (Loops)**: `for` மற்றும் `while` வட்டங்கள் குறியீடுகளை மீண்டும் இயக்க உதவுகின்றன.\n- **பட்டியல்கள் (Lists)**: `my_list = [1, 2, 3]` தரவுகளை சேமிக்க உதவுகிறது.\n\nமேலும் ஏதேனும் குறிப்பிட்ட குறியீடு உதவி வேண்டுமா? நீங்கள் கம்பைலரை பயன்படுத்தி அதை சோதிக்கலாம்!";
       }
       if (isHindi) {
         return "पायथन (Python) एक बहुत ही लोकप्रिय और आसान प्रोग्रामिंग भाषा है!\n\nमुख्य अवधारणाएँ:\n- **रीडेबिलिटी**: इसका सिंटैक्स बहुत ही साफ और समझने में आसान है।\n- **लूप्स (Loops)**: `for` और `while` कोड को दोहराने के लिए उपयोग किए जाते हैं।\n- **लिस्ट (Lists)**: `my_list = [1, 2, 3]` का उपयोग कई आइटम्स को स्टोर करने के लिए किया जाता है।\n\nक्या आप किसी विशेष कोड का अभ्यास कर रहे हैं? आप इसे हमारे ऑनलाइन कंपाइलर में रन कर सकते हैं!";
@@ -1587,7 +1587,7 @@ Configure package commands to compile source files to clean, bundled production-
         return "இணைய வடிவமைப்பு (Web Design) மிகவும் உற்சாகமானது!\n\nவடிவமைப்பின் மூன்று தூண்கள்:\n1. **HTML**: பக்கத்தின் கட்டமைப்பை உருவாக்குகிறது.\n2. **CSS**: பக்கத்திற்கு அழகான பாணிகளையும் வண்ணங்களையும் தருகிறது.\n3. **JavaScript (JS)**: பக்கத்தை ஊடாடத்தக்கதாக மாற்றுகிறது (Interactive).\n\nஇதை சோதித்துப் பார்க்க ஆர்வமாக உள்ளீர்களா? நமது கம்பைலர் தாவலை திறந்து பரிசோதனை செய்யுங்கள்!";
       }
       if (isHindi) {
-        return "वेब डेवलपमेंट बहुत ही मजेदार विषय है!\n\nवेब के तीन मुख्य स्तंभ:\n1. **HTML**: वेबसाइट का ढांचा (Structure) तैयार करता है।\n2. **CSS**: डिज़ाइन और स्टाइलिंग (Styling) जोड़ता है।\n3. **JavaScript**: बटन क्लिक जैसी चीज़ों को सक्रिय (Interactive) बनाता है।\n\nहमारे कंपाइलर टैब में जाकर आप अपना खुद का HTML/JS कोड तुरंत टेस्ट कर सकते हैं!";
+        return "वेब डेवलपमेंट बहुत ही मजेदार विषय है!\n\nवेब के तीन मुख्य स्तंभ:\n1. **HTML**: वेबसाइट का ढांचा (Structure) तैयार करता है।\n2. **CSS**: डिज़ाइन और स्टाइलिंग (Styling) जोड़ता है।\n3. **JavaScript**: बटन क्लिक जैसी चीज़ों को सक्रिय (Interactive) बनाता है।\n\nहमारे कंपाइलर टैब में जाकर आप अपना खुद का HTML/JS कोड तुरंत टेस्ट कर सकते हैं!";
       }
       return "Web development is an exciting path! 🌐 Here is a quick guide to how the web works:\n- **HTML**: Provides the skeleton and layout of the webpage (titles, paragraphs, inputs).\n- **CSS**: Styles the content with colors, margins, and modern layouts (like Flexbox or Tailwind).\n- **JavaScript (JS)**: The brain of the application that makes buttons interactive and communicates with backend servers.\n\nTry writing some HTML & CSS in our compiler tab to see live results!";
     }
